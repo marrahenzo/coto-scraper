@@ -1,4 +1,4 @@
-import { config } from './config.js';
+import { config } from '../config.js';
 import { getJson } from './http.js';
 
 // Returns [{ id, name, subcategories: [{ id, name }] }] for the real product categories.

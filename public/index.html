@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Precios Coto</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#results">Saltar al listado</a>
+
+  <header class="site-header">
+    <div class="wrap header-grid">
+      <h1>Precios Coto</h1>
+
+      <div class="date-box">
+        <label for="date-input">Día</label>
+        <input type="date" id="date-input">
+        <div class="days" id="days-list" aria-label="Días guardados"></div>
+      </div>
+
+      <div class="refetch-box">
+        <button type="button" id="refetch-btn" class="btn btn-primary">Actualizar datos</button>
+        <p class="hint" id="refetch-hint"></p>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div id="banner" class="banner-area" role="status" aria-live="polite"></div>
+
+    <nav class="tabs" aria-label="Vista">
+      <button type="button" class="tab" id="tab-sale" data-view="sale">Ofertas</button>
+      <button type="button" class="tab" id="tab-all" data-view="all">Todos los productos</button>
+    </nav>
+
+    <form id="filters" class="filters" autocomplete="off" role="search">
+      <div class="field field-wide">
+        <label for="f-q">Buscar por nombre</label>
+        <input type="search" id="f-q" placeholder="Ej.: yerba, leche, aceite">
+      </div>
+      <div class="field">
+        <label for="f-category">Categoría</label>
+        <select id="f-category"><option value="">Todas</option></select>
+      </div>
+      <div class="field">
+        <label for="f-subcategory">Subcategoría</label>
+        <select id="f-subcategory" disabled><option value="">Todas</option></select>
+      </div>
+      <div class="field field-price">
+        <label for="f-min">Precio mínimo</label>
+        <input type="number" id="f-min" min="0" step="any" inputmode="decimal" placeholder="$ 0">
+      </div>
+      <div class="field field-price">
+        <label for="f-max">Precio máximo</label>
+        <input type="number" id="f-max" min="0" step="any" inputmode="decimal" placeholder="Sin tope">
+      </div>
+      <div class="field">
+        <label for="f-sort">Ordenar por</label>
+        <select id="f-sort">
+          <option value="name">Nombre</option>
+          <option value="price_asc">Precio: menor a mayor</option>
+          <option value="price_desc">Precio: mayor a menor</option>
+          <option value="discount_desc">Mayor descuento</option>
+        </select>
+      </div>
+      <div class="field field-check" id="only-sale-field">
+        <input type="checkbox" id="f-onsale">
+        <label for="f-onsale">Solo en oferta</label>
+      </div>
+      <div class="field field-actions">
+        <button type="button" id="clear-btn" class="btn">Limpiar filtros</button>
+      </div>
+    </form>
+
+    <p class="count" id="count" role="status" aria-live="polite"></p>
+
+    <main id="results" tabindex="-1" aria-busy="false"></main>
+
+    <nav class="pager" id="pager" aria-label="Paginación" hidden></nav>
+  </div>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">¿Sobrescribir los datos de hoy?</h2>
+      <p id="confirm-text">Ya hay datos guardados para hoy. Si seguís, se van a reemplazar por los que se descarguen ahora. Puede tardar varios minutos.</p>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn">Cancelar</button>
+        <button value="ok" class="btn btn-primary" id="confirm-ok">Sobrescribir</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,18 +1,19 @@
 {
   "name": "coto-scraper",
-  "version": "1.0.0",
-  "description": "Scraper diario de precios de coto.com.ar a Excel",
+  "version": "2.0.0",
+  "description": "App web local con los precios diarios de coto.com.ar",
   "type": "module",
-  "main": "src/index.js",
+  "main": "src/server.js",
   "scripts": {
-    "scrape": "node src/index.js",
-    "schedule:install": "powershell -ExecutionPolicy Bypass -File scripts/install-task.ps1",
-    "schedule:remove": "powershell -ExecutionPolicy Bypass -File scripts/remove-task.ps1"
+    "start": "node src/server.js",
+    "test": "node --test"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "dependencies": {
-    "exceljs": "^4.4.0"
+    "@fastify/static": "^11.0.0",
+    "better-sqlite3": "^13.2.0",
+    "fastify": "^5.12.10"
   }
 }

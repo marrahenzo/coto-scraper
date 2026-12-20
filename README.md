@@ -1,54 +1,19 @@
-# Precios de Coto → Excel
+# Precios de Coto
 
-Este programa entra a **coto.com.ar**, junta el nombre y el precio de **todos los productos** de la tienda online y los guarda en un archivo de **Excel**, ordenados por categoría y subcategoría (por ejemplo *Almacén → Golosinas*, *Frescos → Quesos*, *Limpieza → Lavado*).
+Este programa junta los precios de los **productos de la tienda online de Coto** (coto.com.ar) y los muestra en una **página web que corre en tu propia PC**. Podés ver la lista de productos, buscar por nombre, filtrar por categoría o precio, y ver solo lo que está en oferta.
 
-Lo podés ejecutar cuando quieras con un doble clic, o dejarlo programado para que lo haga solo **todos los días**.
-
----
-
-## ¿Cómo es el Excel?
-
-Cada día se crea un archivo nuevo dentro de la carpeta `output`, con la fecha en el nombre:
-
-```
-output\coto_2026-10-28.xlsx
-```
-
-Adentro hay varias pestañas (abajo de todo en Excel):
-
-- **Resumen**: cuántos productos hay en cada subcategoría, la fecha y hora de la descarga.
-- **Una pestaña por categoría**: Almacén, Bebidas, Frescos, Congelados, Limpieza, Perfumería, Electro, Textil, Hogar, Aire Libre.
-
-En cada pestaña de categoría, las columnas son:
-
-| Columna | Qué significa |
-|---|---|
-| **Subcategoría** | Por ejemplo "Golosinas", "Snacks", "Quesos". |
-| **Producto** | El nombre del producto tal como aparece en la web. |
-| **Precio** | El precio normal. |
-| **Promo** | Si tiene oferta, cuál es (por ejemplo "3x2 – Llevando 3"). Vacío si no tiene. |
-| **Precio promo** | El precio con la oferta aplicada (por unidad). |
-| **Precio x unidad** | El precio de referencia por kilo, por 100 gramos, por litro o por unidad. |
-| **Unidad** | A qué corresponde el "Precio x unidad" (por ejemplo "1 Kilo" o "100 Gramos"). |
-| **Marca** | La marca del producto. |
-| **EAN** | El código de barras. Sirve para comparar el mismo producto entre días. |
-| **SKU** | El código interno de Coto. |
-| **URL** | Link para abrir el producto en la web (hacé clic). |
-
-> **Tip:** la primera fila tiene flechitas para filtrar. Hacé clic en la flechita de "Subcategoría" para ver solo, por ejemplo, Golosinas.
-
-> **Nota:** los precios son los de la tienda online de Coto (la sucursal que la web muestra por defecto). En algunas sucursales físicas pueden variar.
+Cada día el programa descarga los precios de nuevo y los guarda, así podés comparar cómo cambian con el tiempo.
 
 ---
 
-## Paso 1 — Instalación (se hace una sola vez)
+## Paso 1: Instalación (se hace una sola vez)
 
 ### 1.1 Instalar Node.js
 
-Node.js es el programa que hace funcionar este scraper. Es gratis y seguro.
+Node.js es el programa que hace funcionar esta aplicación. Es gratis y seguro.
 
 1. Entrá a **https://nodejs.org**
-2. Hacé clic en el botón grande que dice **"LTS"** (o "Download Node.js LTS").
+2. Hacé clic en el botón grande que dice **"LTS"** (o "Download Node.js LTS"). Tiene que ser la **versión 22 o más nueva**.
 3. Abrí el archivo que se descargó y hacé clic en **Siguiente / Next** en todas las pantallas, dejando todo como viene.
 4. Cuando termine, **reiniciá la computadora** (así Windows lo reconoce).
 
@@ -59,33 +24,57 @@ Node.js es el programa que hace funcionar este scraper. Es gratis y seguro.
 3. Hacé **doble clic en `instalar.bat`**.
 4. Se abre una ventana negra. Esperá hasta que diga **"Instalacion completa"** y apretá cualquier tecla para cerrarla.
 
-> Si Windows muestra un cartel azul que dice *"Windows protegió su PC"*, hacé clic en **Más información** → **Ejecutar de todas formas**.
+> Si Windows muestra un cartel azul que dice *"Windows protegió su PC"*, hacé clic en **Más información** → **Ejecutar de todas formas**. Es normal para programas que no están firmados por una empresa grande.
+
+Si la ventana te dice que la versión de Node.js es muy vieja, instalá la última versión LTS desde nodejs.org y reiniciá la PC.
 
 ---
 
-## Paso 2 — Descargar los precios ahora
+## Paso 2: Abrir la aplicación
 
 1. Hacé **doble clic en `ejecutar.bat`**.
-2. Se abre una ventana negra que va mostrando el progreso (qué categoría y qué página está leyendo). **No la cierres.**
-3. Tarda aproximadamente **entre 5 y 15 minutos** (va despacio a propósito, para no saturar la web de Coto y que no nos bloquee).
-4. Al terminar dice **"Done"** y se abre sola la carpeta `output` con el Excel nuevo.
+2. Se abre una ventana negra. **Dejala abierta mientras uses la aplicación.**
+3. Cuando el programa esté listo, se abre solo el navegador con la página de precios (la dirección es `http://localhost:3000`).
+4. Para **cerrar la aplicación**, cerrá la ventana negra.
+
+> La aplicación solo se puede ver desde esta PC. Nadie más de tu red puede entrar.
+
+### ¿Qué pasa la primera vez del día?
+
+Si hoy todavía no hay precios guardados, la aplicación empieza a descargarlos **en segundo plano**. Tarda unos **5 a 10 minutos**. Mientras tanto, la página muestra los últimos precios que ya tenía guardados (de otro día) y avisa que está actualizando.
+
+Cuando termina, aparece un botón para **cambiar a la fecha de hoy**. No tenés que hacer nada más.
+
+> Si la aplicación no se usa un día, ese día queda sin precios. Y los días pasados **no se pueden recuperar después**, porque la web de Coto muestra solo los precios de hoy.
 
 ---
 
-## Paso 3 — Que se ejecute solo todos los días
+## Cómo usar la página
 
-1. Hacé **doble clic en `programar-diario.bat`**.
-2. Te pregunta a qué hora querés que se ejecute. Escribí la hora (por ejemplo `08:00`) y apretá **Enter**. Si apretás Enter sin escribir nada, queda a las 8 de la mañana.
-3. Debería decir **"Listo"**.
+- **Dos vistas:** *Ofertas* (solo productos en oferta) y *Todos los productos*.
+- **Fecha:** el selector de fecha te muestra los precios guardados de un día determinado. Si no hay datos para ese día, la página te lo avisa.
+- **Filtros:** por nombre, categoría, subcategoría, precio mínimo y máximo, y si está en oferta o no.
+- **Ordenar:** podés ordenar la lista por precio, nombre, etc.
+- **Botón "Actualizar datos":** descarga los precios de nuevo y reemplaza los de hoy.
+  - Si la descarga falla, se mantienen los datos anteriores.
+  - Si falla una descarga automática, se vuelve a intentar cuando abras o recargues la página, pasados 15 minutos. Con el botón podés reintentar enseguida.
 
-Desde ese momento, todos los días a esa hora se crea un Excel nuevo en la carpeta `output`, sin abrir ninguna ventana.
+> **¿Qué cuenta como "en oferta"?** Cualquier producto que tenga alguna promo: descuento con un banco (por ejemplo "1 Pago 15%") o promos como "2x1". Los filtros de precio mínimo y máximo usan el precio con la promo cuando el producto está en oferta.
 
-- **La computadora tiene que estar prendida.** Si a esa hora estaba apagada, se ejecuta apenas la prendas.
-- **Para verificar que quedó programado:** abrí el menú Inicio, buscá **"Programador de tareas"**, y en la lista de la izquierda tocá "Biblioteca del Programador de tareas". Tiene que aparecer **CotoScraper**.
-- **Para cambiar la hora:** volvé a hacer doble clic en `programar-diario.bat` y poné la nueva hora.
-- **Para dejar de ejecutarlo todos los días:** doble clic en `quitar-programacion.bat`.
+---
 
-> ⚠️ Si movés la carpeta del programa a otro lugar, tenés que volver a hacer el Paso 3.
+## Guardar una copia de seguridad
+
+Todos los datos están en la carpeta `data`, dentro de la carpeta del programa (el archivo es `data\coto.db`). Cada día ocupa entre **10 y 20 MB** aproximadamente.
+
+Para hacer una copia:
+
+1. Cerrá la aplicación (la ventana negra).
+2. Copiá la carpeta `data` a otro lugar (un pendrive, otra carpeta, la nube).
+
+Hacelo con la aplicación cerrada, así la copia queda completa.
+
+> Los archivos de Excel que el programa generaba antes, en la carpeta `output`, no se tocan. Podés dejarlos o borrarlos.
 
 ---
 
@@ -95,32 +84,34 @@ Desde ese momento, todos los días a esa hora se crea un Excel nuevo en la carpe
 Probablemente Node.js no está instalado o no reiniciaste la PC después de instalarlo. Repetí el paso 1.1.
 
 **Dice "No se encontro Node.js".**
-Igual que el punto anterior: instalá Node.js y reiniciá.
+Instalá Node.js desde nodejs.org (versión 22 o más nueva), reiniciá la PC y volvé a intentar.
 
-**No apareció ningún Excel.**
-Abrí la carpeta `logs`. Ahí hay un archivo de texto por día (`scrape_FECHA.log`) con todo lo que pasó. Si al final dice `ERROR`, la causa suele ser:
-- No había internet en ese momento → volvé a ejecutarlo.
-- La web de Coto cambió su forma de funcionar → el programa necesita una actualización; pasale ese archivo de log a quien te dio el programa.
+**Dice "Falta la carpeta node_modules".**
+Ejecutá primero `instalar.bat` y después `ejecutar.bat`.
 
-**Aparecen mensajes con "!" mientras corre (por ejemplo "waiting 4s").**
-Es normal: la web pidió ir más despacio y el programa espera y reintenta solo.
+**No se abre el navegador.**
+Abrilo a mano y escribí `http://localhost:3000` en la barra de direcciones.
 
-**Los números del Excel no coinciden exactamente con la web.**
-Los precios cambian durante el día y algunas ofertas dependen del medio de pago. El Excel refleja el momento en que se descargó (ver la pestaña *Resumen*).
+**La página dice que no hay datos para hoy.**
+Esperá unos minutos: la descarga automática está en curso. Si no empieza, apretá **"Actualizar datos"**.
+
+**Aparece un error durante la descarga.**
+Puede ser que no haya internet en ese momento. Revisá la conexión y apretá **"Actualizar datos"** de nuevo. Si el error sigue, pasale el mensaje a quien te dio el programa.
+
+**Los precios no coinciden exactamente con la web de Coto.**
+Los precios cambian durante el día y algunas ofertas dependen del medio de pago. La página muestra los precios del momento en que se descargaron.
 
 **¿Qué significan "Precio promo" y "Precio x unidad"?**
-- *Precio promo*: lo que te sale cada unidad si aprovechás la oferta (por ejemplo, en un 3x2 es el precio dividido por la cantidad que llevás).
-- *Precio x unidad*: sirve para comparar productos de distinto tamaño, por ejemplo cuánto sale el kilo o los 100 gramos.
-
-**¿Ocupa mucho espacio?**
-Cada Excel pesa unos pocos MB. Podés borrar los viejos de la carpeta `output` cuando quieras.
+- *Precio promo*: lo que te sale cada unidad si aprovechás la oferta (por ejemplo, en un 2x1 es el precio dividido por la cantidad que llevás).
+- *Precio x unidad*: sirve para comparar productos de distinto tamaño, por ejemplo cuánto sale el kilo, el litro o los 100 gramos.
 
 ---
 
 ## Para técnicos
 
-- Requiere Node.js 18+. `npm install` y luego `npm run scrape`.
-- Usa la API JSON del sitio (no parsea HTML): 1 pedido para el árbol de categorías + páginas de 200 productos por categoría principal (~200 pedidos en total). Si una categoría supera el límite de 10.000 resultados de la API (hoy, Textil), se consulta por subcategoría.
-- Pedidos secuenciales con ~1–1,5 s de pausa, reintentos con espera exponencial ante 429/5xx.
-- Configuración (pausas, sucursal, etc.) en `src/config.js`.
-- `npm run schedule:install` / `npm run schedule:remove` para la tarea programada de Windows.
+- Requiere **Node.js 22 o más nuevo**. Instalación: `npm install`. Arranque: `npm start` (ejecuta `node src/server.js`).
+- Escucha en `http://localhost:3000` (solo la propia PC). Variables de entorno: `PORT` (puerto) y `COTO_DB` (ruta de la base SQLite, por defecto `data\coto.db`). `COTO_OPEN=1` abre el navegador cuando el servidor está listo (lo usa `ejecutar.bat`).
+- Base de datos: SQLite con `better-sqlite3`, un registro por producto y por día. Se reemplaza el día completo en cada descarga.
+- Stack: Fastify en el backend; HTML, CSS y JavaScript sin frameworks en `public/`. Código del servidor en `src/` (`server.js`, `app.js`, `scraper/`, `db/`).
+- El scraper usa la API JSON del sitio: pedidos secuenciales con una pausa de 1 a 1,5 s, unos 200 pedidos por descarga (unos 5 a 10 minutos). Reintentos con espera exponencial ante 429 y 5xx.
+- Tests: `npm test`.

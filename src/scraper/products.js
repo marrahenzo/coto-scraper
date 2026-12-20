@@ -1,4 +1,4 @@
-import { config } from './config.js';
+import { config } from '../config.js';
 import { getJson } from './http.js';
 
 const NO_SUBCATEGORY = 'Sin subcategoría';
@@ -30,7 +30,7 @@ async function fetchPage(categoryId, page) {
 }
 
 // Fetch all pages for a category id, starting from an already fetched first page.
-async function fetchRemainingPages(categoryId, first, label) {
+async function fetchRemainingPages(categoryId, first, label, onPage) {
   const total = Math.min(first.total, config.maxResultsPerQuery);
   const pages = Math.ceil(total / config.pageSize);
   const results = [...first.results];
@@ -39,6 +39,7 @@ async function fetchRemainingPages(categoryId, first, label) {
     const { results: pageResults } = await fetchPage(categoryId, page);
     if (pageResults.length === 0) break;
     results.push(...pageResults);
+    onPage();
   }
   return results;
 }
@@ -78,6 +79,7 @@ function toRow(result) {
   const name = (result.value ?? d.sku_display_name ?? '').trim();
 
   return {
+    id: String(d.id),
     name,
     price: storePrice?.listPrice ?? d.product_list_price ?? null,
     promo: discount ? [discount.discountText, discount.takingText].filter(Boolean).join(' – ') : null,
@@ -95,15 +97,17 @@ function toRow(result) {
  * Scrape one top-level category. Queries the top category directly (fewest requests)
  * and buckets products into subcategories using each product's group path. If the
  * category is larger than the API's 10k result cap, falls back to per-subcategory queries.
+ * `onPage` is called after every page fetched, so callers can report progress.
  */
-export async function scrapeTopCategory(top) {
+export async function scrapeTopCategory(top, onPage = () => {}) {
   console.log(`\n[${top.name}]`);
   const first = await fetchPage(top.id, 1);
+  onPage();
   console.log(`  ${first.total} products reported`);
 
   let results;
   if (first.total < config.maxResultsPerQuery) {
-    results = await fetchRemainingPages(top.id, first, top.name);
+    results = await fetchRemainingPages(top.id, first, top.name, onPage);
   } else {
     console.log(`  over the ${config.maxResultsPerQuery} result cap, querying by subcategory`);
     results = [...first.results];
@@ -111,7 +115,8 @@ export async function scrapeTopCategory(top) {
       const label = `${top.name} > ${child.name}`;
       console.log(`  ${label}: page 1`);
       const childFirst = await fetchPage(child.id, 1);
-      results.push(...(await fetchRemainingPages(child.id, childFirst, label)));
+      onPage();
+      results.push(...(await fetchRemainingPages(child.id, childFirst, label, onPage)));
     }
   }
 

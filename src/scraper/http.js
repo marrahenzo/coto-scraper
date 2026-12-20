@@ -1,4 +1,4 @@
-import { config } from './config.js';
+import { config } from '../config.js';
 
 let requestCount = 0;
 let lastRequestAt = 0;
@@ -42,10 +42,16 @@ export async function getJson(url) {
       const retryable = response.status === 429 || response.status >= 500;
       if (!retryable || attempt >= config.maxRetries) {
         const body = await response.text().catch(() => '');
-        throw new Error(`HTTP ${response.status} for ${url}: ${body.slice(0, 200)}`);
+        console.error(`  ! HTTP ${response.status} for ${url}: ${body.slice(0, 200)}`);
+        // Shown to the user as is.
+        const hint = retryable ? 'el sitio de Coto no está disponible en este momento' : 'el sitio de Coto rechazó el pedido';
+        throw new Error(`HTTP ${response.status}: ${hint}`);
       }
     } catch (err) {
-      if (err.message?.startsWith('HTTP ') || attempt >= config.maxRetries) throw err;
+      if (err.message?.startsWith('HTTP ')) throw err;
+      if (attempt >= config.maxRetries) {
+        throw new Error(`No se pudo conectar con el sitio de Coto (${err.message})`, { cause: err });
+      }
       console.warn(`  ! request failed (${err.message}), retrying...`);
     }
 

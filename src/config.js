@@ -5,7 +5,15 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const config = {
   rootDir: ROOT,
-  outputDir: path.join(ROOT, 'output'),
+  publicDir: path.join(ROOT, 'public'),
+  dbPath: process.env.COTO_DB ?? path.join(ROOT, 'data', 'coto.db'),
+
+  // Localhost only: the app has no login.
+  host: '127.0.0.1',
+  port: Number(process.env.PORT ?? 3000),
+
+  // After a failed scrape, automatic runs wait this long before trying again.
+  autoRetryCooldownMs: 15 * 60 * 1000,
 
   // Category tree used by the site's menu.
   categoriesUrl:

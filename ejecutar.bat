@@ -1,13 +1,28 @@
 @echo off
 cd /d "%~dp0"
-echo Descargando precios de Coto... (tarda entre 5 y 15 minutos, no cierres esta ventana)
-echo.
-powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\run.ps1"
-echo.
+where node >nul 2>nul
 if errorlevel 1 (
-  echo Hubo un error. Revisa la carpeta logs.
-) else (
-  echo Listo. Abriendo la carpeta con el Excel...
-  start "" "%~dp0output"
+  echo.
+  echo ERROR: No se encontro Node.js. Ejecuta instalar.bat primero, o instala Node.js desde https://nodejs.org
+  pause
+  exit /b 1
 )
-pause
+if not exist "node_modules\" (
+  echo.
+  echo ERROR: Falta la carpeta node_modules. Ejecuta instalar.bat primero.
+  pause
+  exit /b 1
+)
+echo Iniciando Precios de Coto...
+echo.
+echo Mantene esta ventana abierta mientras uses la aplicacion.
+echo Para cerrar la aplicacion, cerra esta ventana.
+echo El navegador se abre solo cuando la aplicacion esta lista.
+echo.
+set COTO_OPEN=1
+call npm start
+if errorlevel 1 (
+  echo.
+  echo ERROR: La aplicacion se cerro con un error. Revisa el mensaje de arriba.
+  pause
+)
