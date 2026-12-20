@@ -1,0 +1,18 @@
+{
+  "name": "coto-scraper",
+  "version": "1.0.0",
+  "description": "Scraper diario de precios de coto.com.ar a Excel",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "scrape": "node src/index.js",
+    "schedule:install": "powershell -ExecutionPolicy Bypass -File scripts/install-task.ps1",
+    "schedule:remove": "powershell -ExecutionPolicy Bypass -File scripts/remove-task.ps1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  }
+}
